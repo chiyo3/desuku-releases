@@ -1,0 +1,10 @@
+﻿Desuku（Sheetu・Writu）利用許諾
+
+Copyright (c) 2026 chiyo3
+
+1. 個人および会社などの団体が Desuku を無料で利用することを許可します。仕事での利用も含みます。
+2. Desuku の全部または一部を再配布することは禁止します。ほかのサイトやサービスへの掲載、改変したものの配布もこれに含みます。Desuku は https://github.com/chiyo3/desuku-releases の Releases から入手してください。
+3. Desuku は無保証で提供されます。作者は、Desuku の利用または利用できないことによって生じた損害について責任を負いません。大切なファイルは、写しを取ってから編集してください。
+4. Desuku に同梱している第三者のソフトウェアには、それぞれのライセンスが適用されます。詳しくは THIRD-PARTY-NOTICES.txt を参照してください。
+
+Microsoft、Excel、Word は Microsoft Corporation の商標です。Desuku は Microsoft とは関係ありません。
