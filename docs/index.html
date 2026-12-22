@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desuku｜Excel / Wordドキュメントを、サッと開いて軽く直す</title>
-<meta name="description" content="Excel / Wordドキュメントを開いて、軽く直して保存できるWindowsアプリ。表のSheetuと文書のWrituが、まとめて入ります。無料です。">
+<meta name="description" content="Excel / Wordドキュメントを開いて、軽く直して保存できる、WindowsとMacのアプリ。表のSheetuと文書のWrituが、まとめて入ります。無料です。">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -32,7 +32,9 @@ nav a:hover { text-decoration: underline; }
 .hero p { max-width: 36em; margin-top: 16px; }
 .get { display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 6px; background: var(--text); color: #fff; font-weight: bold; text-decoration: none; white-space: nowrap; }
 .get:hover { background: #000; }
-.get + small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; text-align: center; }
+.get { width: 100%; justify-content: center; }
+.get.mac { margin-top: 18px; }
+.hero small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; text-align: center; }
 
 /* アイコンと同じく、左が表の緑、右が文書の青 */
 .apps { display: grid; grid-template-columns: 1fr 1fr; color: #fff; }
@@ -63,6 +65,8 @@ ol li::marker { font-weight: bold; }
 li + li { margin-top: 18px; }
 ul { margin: 0; padding-left: 1.3em; }
 ul li + li { margin-top: 10px; }
+.os { margin-top: 40px; }
+#install h3 + ol { margin-top: 12px; }
 details { border-bottom: 1px solid var(--line); }
 details:first-child { border-top: 1px solid var(--line); }
 summary { padding: 14px 0; font-weight: bold; cursor: pointer; }
@@ -78,7 +82,7 @@ footer a { margin-right: 20px; color: #fff; }
   .app { color: #fff; }
   .get { display: flex; justify-content: center; }
 }
-@media (max-width: 480px) { h1 { font-size: 6.1vw; } nav a:first-child { display: none; } nav { gap: 1.2em; } }
+@media (max-width: 480px) { h1 { font-size: 5.6vw; } nav a:first-child { display: none; } nav { gap: 1.2em; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -91,11 +95,14 @@ footer a { margin-right: 20px; color: #fff; }
   <div class="hero">
     <div>
       <h1>Excel / Wordドキュメントを、<br>サッと開いて軽く直す。</h1>
-      <p>Officeを契約していないPCでも、届いた注文書の枚数を直したり、契約書の条文を入れ替えたりできます。直したファイルは、ExcelやWordの形式のまま保存されます。</p>
+      <p>Officeを契約していないパソコンでも、届いた注文書の枚数を直したり、契約書の条文を入れ替えたりできます。直したファイルは、ExcelやWordの形式のまま保存されます。</p>
     </div>
     <div>
       <a class="get" href="https://github.com/chiyo3/desuku-releases/releases/latest/download/DesukuApp-win-Setup.exe"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Windows版をダウンロード</a>
-      <small>無料（約76MB）。2つのアプリがまとめて入ります</small>
+      <small>約76MB</small>
+      <a class="get mac" href="https://github.com/chiyo3/desuku-releases/releases/download/mac/Desuku-mac.dmg"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Mac版をダウンロード</a>
+      <small>macOS 15以上</small>
+      <small>無料。2つのアプリが入ります</small>
     </div>
   </div>
 </header>
@@ -121,11 +128,20 @@ footer a { margin-right: 20px; color: #fff; }
 
 <section class="in two" id="install">
   <h2>はじめ方</h2>
+  <div>
+  <h3>Windows</h3>
   <ol>
     <li><h3>ダウンロードした <code>DesukuApp-win-Setup.exe</code> を開く</h3><p>管理者の権限は要りません。デスクトップに、SheetuとWrituのアイコンができます。</p></li>
     <li><h3>警告が出たら、入手元を確かめる</h3><p>発行元の署名がないため、「WindowsによってPCが保護されました」と出ることがあります。このページからダウンロードしたものなら、「詳細情報」→「実行」で進めます。</p></li>
     <li><h3>ダブルクリックで開くようにする</h3><p>Excelのファイルを右クリックし、「プログラムから開く」→「別のプログラムを選択」でSheetuを選び、「常に使う」を押します。Wordのファイルは、同じようにWrituを選びます。</p></li>
   </ol>
+  <h3 class="os">Mac</h3>
+  <ol>
+    <li><h3>ダウンロードした <code>Desuku-mac.dmg</code> を開く</h3><p>SheetuとWrituを、となりの「アプリケーション」に入れます。</p></li>
+    <li><h3>警告が出たら、入手元を確かめて許可する</h3><p>Appleの署名がないため、はじめて開くときに止められます。このページからダウンロードしたものなら、「完了」を押してから「システム設定」→「プライバシーとセキュリティ」を開き、下の方の「このまま開く」を押します。SheetuとWrituで1回ずつ行います。</p></li>
+    <li><h3>ダブルクリックで開くようにする</h3><p>Excelのファイルを選んで「ファイル」→「情報を見る」を開き、「このアプリケーションで開く」でSheetuを選んで「すべてを変更」を押します。Wordのファイルは、同じようにWrituを選びます。</p></li>
+  </ol>
+  </div>
 </section>
 
 <section class="in two" id="limits">
@@ -135,7 +151,8 @@ footer a { margin-right: 20px; color: #fff; }
     <li>マクロやピボットテーブルは使えません。対応していない関数は、Excelで開いたときに計算されます。</li>
     <li>パスワード付きのファイルは開けません。</li>
     <li>Writuのページの区切りは目安です。Wordとは少しずれることがあります。</li>
-    <li>「PDFで保存」と、古い形式（xls、doc）を開くには、ExcelやWord、または無料のLibreOfficeが必要です。xlsxやdocxに変換して開き、保存すると別のファイルになります。印刷には要りません。</li>
+    <li>古い形式（xls、doc）を開くには、無料のLibreOfficeが必要です（WindowsではExcelやWordでも構いません）。xlsxやdocxに変換して開き、保存すると別のファイルになります。</li>
+    <li>「PDFで保存」は、WindowsではExcelやWord、またはLibreOfficeが必要です。Macでは要りませんが、画面に出ないもの（グラフ、ヘッダーなど）はPDFにも入りません。印刷には、どちらも要りません。</li>
   </ul></div>
 </section>
 
@@ -143,10 +160,10 @@ footer a { margin-right: 20px; color: #fff; }
   <h2>困ったとき</h2>
   <div>
     <details open><summary>大事なファイルを直しても大丈夫？</summary><p>変えたところだけを書き換え、ほかの部分には触らない作りです。それでも大切なファイルは、写しを取ってから直すか、「別名で保存」を使ってください。</p></details>
-    <details><summary>ファイルがどこかに送られることは？</summary><p>ありません。開いたファイルは、お使いのPCの中だけで扱います。Desukuがインターネットを使うのは、新しい版の確認とダウンロードのときだけです。</p></details>
+    <details><summary>ファイルがどこかに送られることは？</summary><p>ありません。開いたファイルは、お使いのパソコンの中だけで扱います。Desukuがインターネットを使うのは、新しい版の確認とダウンロードのときだけです。</p></details>
     <details><summary>新しい版への更新は？</summary><p>起動したときに自動で確かめ、裏でダウンロードします。SheetuとWrituをすべて閉じると入れ替わり、次に開いたときには新しい版になっています。</p></details>
-    <details><summary>印刷すると、紙の端に日付やタイトルが出る</summary><p>印刷の画面で「詳細設定」を開き、「ヘッダーとフッター」のチェックを外してください。</p></details>
-    <details><summary>アンインストールは？</summary><p>Windowsの「設定」→「アプリ」→「インストールされているアプリ」から、Desukuを選びます。ご自分のファイルは消えません。</p></details>
+    <details><summary>印刷すると、紙の端に日付やタイトルが出る（Windows）</summary><p>印刷の画面で「詳細設定」を開き、「ヘッダーとフッター」のチェックを外してください。</p></details>
+    <details><summary>アンインストールは？</summary><p>Macでは、「アプリケーション」のSheetuとWrituをゴミ箱に入れます。Windowsでは、「設定」→「アプリ」→「インストールされているアプリ」から、Desukuを選びます。ご自分のファイルは消えません。</p></details>
   </div>
 </section>
 </main>
