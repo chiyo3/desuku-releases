@@ -1,4 +1,4 @@
-﻿Desuku（Sheetu・Writu）利用許諾
+﻿Desuku（Sheetu・Writu・Readu・Pictu）利用許諾
 
 Copyright (c) 2026 chiyo3
 
@@ -7,4 +7,4 @@ Copyright (c) 2026 chiyo3
 3. Desuku は無保証で提供されます。作者は、Desuku の利用または利用できないことによって生じた損害について責任を負いません。大切なファイルは、写しを取ってから編集してください。
 4. Desuku に同梱している第三者のソフトウェアには、それぞれのライセンスが適用されます。詳しくは THIRD-PARTY-NOTICES.txt を参照してください。
 
-Microsoft、Excel、Word は Microsoft Corporation の商標です。Desuku は Microsoft とは関係ありません。
+Microsoft、Excel、Word は Microsoft Corporation の商標です。Photoshop、Illustrator は Adobe の商標です。Desuku は、どちらの会社とも関係ありません。

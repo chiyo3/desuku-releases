@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desuku｜Excel / Wordドキュメントを、サッと開いて軽く直す</title>
-<meta name="description" content="Excel / Wordドキュメントを開いて、軽く直して保存できる、WindowsとMacのアプリ。表のSheetuと文書のWrituが、まとめて入ります。無料です。">
+<meta name="description" content="Excel / Wordドキュメントを開いて、軽く直して保存できる、WindowsとMacのアプリ。表のSheetu、文書のWritu、PDFを見て印刷するReadu、画像を見て直すPictu（Windowsだけ）が、まとめて入ります。無料です。">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-:root { --green: #1d5b3d; --green-tint: #e6f1ea; --blue: #1f4873; --blue-tint: #e6edf5; --text: #1d2a2f; --muted: #55646b; --line: #d3dcdd; }
+:root { --green: #1d5b3d; --green-tint: #e6f1ea; --blue: #1f4873; --blue-tint: #e6edf5; --red: #7a2f2b; --red-tint: #f7eae8; --purple: #543a78; --purple-tint: #efe9f6; --text: #1d2a2f; --muted: #55646b; --line: #d3dcdd; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--text); font: 16px/1.9 "BIZ UDPGothic", "Yu Gothic Medium", "Hiragino Sans", Meiryo, sans-serif; }
@@ -36,11 +36,13 @@ nav a:hover { text-decoration: underline; }
 .get.mac { margin-top: 18px; }
 .hero small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; text-align: center; }
 
-/* アイコンと同じく、左が表の緑、右が文書の青 */
+/* 色はアイコンと同じ。表が緑、文書が青、PDFが赤、画像が紫 */
 .apps { display: grid; grid-template-columns: 1fr 1fr; color: #fff; }
 .app { padding: clamp(32px, 4vw, 56px) max(20px, 3.500vw) 0; display: flex; flex-direction: column; }
 .sheetu { background: var(--green); align-items: flex-end; }
 .writu { background: var(--blue); }
+.readu { background: var(--red); align-items: flex-end; }
+.pictu { background: var(--purple); }
 .app > * { width: 100%; max-width: 620px; }
 .app p { margin: 8px 0 28px; }
 .app a { display: block; margin-top: auto; }
@@ -56,6 +58,10 @@ dt:not(:first-child) { margin-top: 20px; }
 dd { margin: 2px 0 0; }
 .points > div:first-child dt { color: var(--green); }
 .points > div:last-child dt { color: var(--blue); }
+.viewers .points > div:first-child { background: var(--red-tint); }
+.viewers .points > div:last-child { background: var(--purple-tint); }
+.viewers .points > div:first-child dt { color: var(--red); }
+.viewers .points > div:last-child dt { color: var(--purple); }
 
 section.in { padding-block: clamp(44px, 6vw, 80px); }
 section.in + section.in { border-top: 1px solid var(--line); }
@@ -78,7 +84,7 @@ footer a { margin-right: 20px; color: #fff; }
   .apps, .points { display: contents; }
   .app, .points > div { padding-inline: max(20px, 4vw); align-items: center !important; }
   .all { display: flex; flex-direction: column; }
-  .sheetu { order: 1; } .points > div:first-child { order: 2; } .writu { order: 3; } .points > div:last-child { order: 4; }
+  .sheetu, .readu { order: 1; } .points > div:first-child { order: 2; } .writu, .pictu { order: 3; } .points > div:last-child { order: 4; }
   .app { color: #fff; }
   .get { display: flex; justify-content: center; }
 }
@@ -95,14 +101,14 @@ footer a { margin-right: 20px; color: #fff; }
   <div class="hero">
     <div>
       <h1>Excel / Wordドキュメントを、<br>サッと開いて軽く直す。</h1>
-      <p>Officeを契約していないパソコンでも、届いた注文書の枚数を直したり、契約書の条文を入れ替えたりできます。直したファイルは、ExcelやWordの形式のまま保存されます。</p>
+      <p>Officeを契約していないパソコンでも、届いた注文書の枚数を直したり、契約書の条文を入れ替えたりできます。直したファイルは、ExcelやWordの形式のまま保存されます。PDFと画像を見るアプリも、一緒に入ります。</p>
     </div>
     <div>
       <a class="get" href="https://github.com/chiyo3/desuku-releases/releases/latest/download/DesukuApp-win-Setup.exe"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Windows版をダウンロード</a>
-      <small>約76MB</small>
+      <small>4つのアプリ。約78MB</small>
       <a class="get mac" href="https://github.com/chiyo3/desuku-releases/releases/download/mac/Desuku-mac.dmg"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Mac版をダウンロード</a>
-      <small>macOS 15以上</small>
-      <small>無料。2つのアプリが入ります</small>
+      <small>Pictuを除く3つ。macOS 15以上</small>
+      <small>どちらも無料です</small>
     </div>
   </div>
 </header>
@@ -125,21 +131,39 @@ footer a { margin-right: 20px; color: #fff; }
     </dl></div>
   </div>
 </div>
+<div class="all viewers">
+  <div class="apps">
+    <section class="app readu"><h2>PDFは、Readu</h2><p>開いて、拡大して、印刷します。</p><a href="readu.webp"><img src="readu.webp" width="1600" height="1088" alt="Readuの印刷の画面。左で用紙の種類や部数を選び、右に印刷したときの見え方が出ている"></a></section>
+    <section class="app pictu"><h2>画像は、Pictu</h2><p>JPEG、HEIC、PSD、AIなどを開きます。Windowsだけです。</p><a href="pictu.webp"><img src="pictu.webp" width="1600" height="1088" alt="Pictuの画面。写真の下に同じフォルダの写真が並び、右にカメラ、レンズ、絞り、シャッター、ISOが大きく出ている"></a></section>
+  </div>
+  <div class="points">
+    <div><dl>
+      <dt>仕上がりを見ながら、用紙の種類も選べる</dt><dd>はがきや写真用紙などの種類と、品質やフチなしといったプリンターの設定を、プレビューと一緒に確かめてから印刷できます。</dd>
+      <dt>拡大・縮小は、手元でさっと</dt><dd>WindowsはCtrlキーを押しながらホイール、Macは2本の指で広げるだけです。</dd>
+      <dt>パスワード付きのPDFも開ける</dt><dd>パスワードを入れると、見ることも印刷もできます。印刷が禁止されているPDFは、印刷できません。</dd>
+    </dl></div>
+    <div><dl>
+      <dt>同じフォルダの写真が並ぶ</dt><dd>下か左の一覧から選べます。境界をドラッグすると、大きさが変わります。</dd>
+      <dt>撮ったときの設定が、ひと目でわかる</dt><dd>カメラ、レンズ、焦点距離、f値、シャッター、ISOを大きく出します。RGBかCMYKか、どのプロファイルかも、いつも見えます。</dd>
+      <dt>トリミングとサイズ変更</dt><dd>L判やはがきの比率でも切り抜けます。上書きしても、前の画像はごみ箱に残ります。</dd>
+    </dl></div>
+  </div>
+</div>
 
 <section class="in two" id="install">
   <h2>はじめ方</h2>
   <div>
   <h3>Windows</h3>
   <ol>
-    <li><h3>ダウンロードした <code>DesukuApp-win-Setup.exe</code> を開く</h3><p>管理者の権限は要りません。デスクトップに、SheetuとWrituのアイコンができます。</p></li>
+    <li><h3>ダウンロードした <code>DesukuApp-win-Setup.exe</code> を開く</h3><p>管理者の権限は要りません。デスクトップに、Sheetu、Writu、Readu、Pictuのアイコンができます。</p></li>
     <li><h3>警告が出たら、入手元を確かめる</h3><p>発行元の署名がないため、「WindowsによってPCが保護されました」と出ることがあります。このページからダウンロードしたものなら、「詳細情報」→「実行」で進めます。</p></li>
-    <li><h3>ダブルクリックで開くようにする</h3><p>Excelのファイルを右クリックし、「プログラムから開く」→「別のプログラムを選択」でSheetuを選び、「常に使う」を押します。Wordのファイルは、同じようにWrituを選びます。</p></li>
+    <li><h3>ダブルクリックで開くようにする</h3><p>Excelのファイルを右クリックし、「プログラムから開く」→「別のプログラムを選択」でSheetuを選び、「常に使う」を押します。WordのファイルはWritu、PDFはReadu、画像はPictuを、同じように選びます。</p></li>
   </ol>
   <h3 class="os">Mac</h3>
   <ol>
-    <li><h3>ダウンロードした <code>Desuku-mac.dmg</code> を開く</h3><p>SheetuとWrituを、となりの「アプリケーション」に入れます。</p></li>
-    <li><h3>警告が出たら、入手元を確かめて許可する</h3><p>Appleの署名がないため、はじめて開くときに止められます。このページからダウンロードしたものなら、「完了」を押してから「システム設定」→「プライバシーとセキュリティ」を開き、下の方の「このまま開く」を押します。SheetuとWrituで1回ずつ行います。</p></li>
-    <li><h3>ダブルクリックで開くようにする</h3><p>Excelのファイルを選んで「ファイル」→「情報を見る」を開き、「このアプリケーションで開く」でSheetuを選んで「すべてを変更」を押します。Wordのファイルは、同じようにWrituを選びます。</p></li>
+    <li><h3>ダウンロードした <code>Desuku-mac.dmg</code> を開く</h3><p>Sheetu、Writu、Readuを、となりの「アプリケーション」に入れます。</p></li>
+    <li><h3>警告が出たら、入手元を確かめて許可する</h3><p>Appleの署名がないため、はじめて開くときに止められます。このページからダウンロードしたものなら、「完了」を押してから「システム設定」→「プライバシーとセキュリティ」を開き、下の方の「このまま開く」を押します。アプリごとに1回ずつ行います。</p></li>
+    <li><h3>ダブルクリックで開くようにする</h3><p>Excelのファイルを選んで「ファイル」→「情報を見る」を開き、「このアプリケーションで開く」でSheetuを選んで「すべてを変更」を押します。WordのファイルはWritu、PDFはReaduを、同じように選びます。</p></li>
   </ol>
   </div>
 </section>
@@ -147,12 +171,15 @@ footer a { margin-right: 20px; color: #fff; }
 <section class="in two" id="limits">
   <h2>できないこと</h2>
   <div><ul>
-    <li>グラフ、図形、コメント、文書のヘッダーとフッターは、画面に出ません。消えることはなく、保存したファイルにはそのまま残ります。</li>
+    <li>ExcelやWordのファイルのグラフ、図形、コメント、文書のヘッダーとフッターは、画面に出ません。消えることはなく、保存したファイルにはそのまま残ります。</li>
     <li>マクロやピボットテーブルは使えません。対応していない関数は、Excelで開いたときに計算されます。</li>
-    <li>パスワード付きのファイルは開けません。</li>
+    <li>パスワード付きのExcelやWordのファイルは開けません。</li>
     <li>Writuのページの区切りは目安です。Wordとは少しずれることがあります。</li>
     <li>古い形式（xls、doc）を開くには、無料のLibreOfficeが必要です（WindowsではExcelやWordでも構いません）。xlsxやdocxに変換して開き、保存すると別のファイルになります。</li>
     <li>「PDFで保存」は、WindowsではExcelやWord、またはLibreOfficeが必要です。Macでは要りませんが、画面に出ないもの（グラフ、ヘッダーなど）はPDFにも入りません。印刷には、どちらも要りません。</li>
+    <li>Readuは、PDFを見て印刷するだけです。書き込みや編集はできません。</li>
+    <li>Pictuは、カメラのRAWファイルを開けません。HEICを開くには、Microsoft Storeの「HEIF画像拡張機能」と「HEVCビデオ拡張機能」が必要です。</li>
+    <li>PSDは「互換性を優先」、AIは「PDF互換ファイルを作成」を付けて保存したものだけ、Pictuで見られます。</li>
   </ul></div>
 </section>
 
@@ -161,15 +188,15 @@ footer a { margin-right: 20px; color: #fff; }
   <div>
     <details open><summary>大事なファイルを直しても大丈夫？</summary><p>変えたところだけを書き換え、ほかの部分には触らない作りです。それでも大切なファイルは、写しを取ってから直すか、「別名で保存」を使ってください。</p></details>
     <details><summary>ファイルがどこかに送られることは？</summary><p>ありません。開いたファイルは、お使いのパソコンの中だけで扱います。Desukuがインターネットを使うのは、新しい版の確認とダウンロードのときだけです。</p></details>
-    <details><summary>新しい版への更新は？</summary><p>起動したときに自動で確かめ、裏でダウンロードします。SheetuとWrituをすべて閉じると入れ替わり、次に開いたときには新しい版になっています。</p></details>
-    <details><summary>印刷すると、紙の端に日付やタイトルが出る（Windows）</summary><p>印刷の画面で「詳細設定」を開き、「ヘッダーとフッター」のチェックを外してください。</p></details>
-    <details><summary>アンインストールは？</summary><p>Macでは、「アプリケーション」のSheetuとWrituをゴミ箱に入れます。Windowsでは、「設定」→「アプリ」→「インストールされているアプリ」から、Desukuを選びます。ご自分のファイルは消えません。</p></details>
+    <details><summary>新しい版への更新は？</summary><p>起動したときに自動で確かめ、裏でダウンロードします。Desukuのアプリをすべて閉じると入れ替わり、次に開いたときには新しい版になっています。</p></details>
+    <details><summary>SheetuやWrituで印刷すると、紙の端に日付やタイトルが出る（Windows）</summary><p>印刷の画面で「詳細設定」を開き、「ヘッダーとフッター」のチェックを外してください。</p></details>
+    <details><summary>アンインストールは？</summary><p>Macでは、「アプリケーション」のSheetu、Writu、Readuをゴミ箱に入れます。Windowsでは、「設定」→「アプリ」→「インストールされているアプリ」から、Desukuを選びます。ご自分のファイルは消えません。</p></details>
   </div>
 </section>
 </main>
 <footer><div class="in">
   <p>個人でも仕事でも無料で使えます。再配布は禁止です。無保証で提供しています。</p>
-  <p>Microsoft、Excel、WordはMicrosoft Corporationの商標です。DesukuはMicrosoftとは関係ありません。</p>
+  <p>Microsoft、Excel、WordはMicrosoft Corporationの商標です。Photoshop、IllustratorはAdobeの商標です。Desukuは、どちらの会社とも関係ありません。</p>
   <p style="margin-top:12px"><a href="https://github.com/chiyo3/desuku-releases/blob/main/LICENSE.txt">利用許諾</a><a href="https://github.com/chiyo3/desuku-releases/releases">すべての版</a></p>
 </div></footer>
 </body></html>
